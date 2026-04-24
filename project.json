@@ -1,0 +1,24 @@
+{
+  "overview": "HabitFlow is a spreadsheet-style habit tracker where all goals appear in a single interactive grid. Track daily completions with checkboxes, view streaks and analytics, and stay motivated with a configurable milestone rewards system.",
+  "features": [
+    "Spreadsheet grid dashboard with goals as rows and days 1–31 as columns",
+    "Sticky goal names column and sticky date header row",
+    "Inline goal editing, drag-and-drop reordering, color and icon assignment",
+    "Smart streak tracking with current and best streak per goal",
+    "Analytics page with donut, line, and bar charts",
+    "Configurable milestone rewards with progress bars and unlock animations",
+    "Month navigation for full historical data access",
+    "Dark and light mode with persistent preference"
+  ],
+  "category": "productivity",
+  "tags": [
+    "habit-tracker",
+    "productivity",
+    "spreadsheet",
+    "goals",
+    "analytics",
+    "streaks",
+    "rewards"
+  ],
+  "last_updated": "2026-04-24T05:19:18.909Z"
+}

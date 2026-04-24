@@ -1,0 +1,96 @@
+type WeeklyRate = 
+ record {
+   rate: float64;
+   week: nat;
+ };
+type Timestamp = int;
+type ThresholdType = 
+ variant {
+   monthlyRate;
+   streak;
+   totalCompletions;
+ };
+type RewardStatus = 
+ record {
+   currentValue: nat;
+   isUnlocked: bool;
+   reward: Reward;
+ };
+type RewardId = nat;
+type Reward = 
+ record {
+   createdAt: Timestamp;
+   description: opt text;
+   icon: opt text;
+   id: RewardId;
+   thresholdType: ThresholdType;
+   thresholdValue: nat;
+   title: text;
+ };
+type ReorderEntry = 
+ record {
+   id: GoalId;
+   sortOrder: nat;
+ };
+type GoalStats = 
+ record {
+   bestStreak: nat;
+   completionRate: float64;
+   currentStreak: nat;
+   goalId: GoalId;
+   totalCompletions: nat;
+ };
+type GoalId = nat;
+type Goal = 
+ record {
+   color: opt text;
+   createdAt: Timestamp;
+   description: opt text;
+   icon: opt text;
+   id: GoalId;
+   isActive: bool;
+   sortOrder: nat;
+   title: text;
+ };
+type DailyCompletion = 
+ record {
+   count: nat;
+   date: text;
+   total: nat;
+ };
+type Completion = 
+ record {
+   completedAt: Timestamp;
+   date: text;
+   goalId: GoalId;
+ };
+type Analytics = 
+ record {
+   dailyCompletions: vec DailyCompletion;
+   month: nat;
+   monthlyCompletionRate: float64;
+   perGoalStats: vec GoalStats;
+   weeklyCompletionRates: vec WeeklyRate;
+   year: nat;
+ };
+service : {
+  createGoal: (title: text, description: opt text, color: opt text, icon:
+   opt text) -> (Goal);
+  createReward: (title: text, description: opt text, thresholdType:
+   ThresholdType, thresholdValue: nat, icon: opt text) -> (Reward);
+  deleteGoal: (id: nat) -> (bool);
+  deleteReward: (id: nat) -> (bool);
+  getAnalytics: (year: nat, month: nat) -> (Analytics) query;
+  getCompletionsByGoal: (goalId: nat) -> (vec Completion) query;
+  getCompletionsByMonth: (year: nat, month: nat) -> (vec Completion) query;
+  getGoalStats: (goalId: nat) -> (GoalStats) query;
+  getGoals: () -> (vec Goal) query;
+  getRewardStatus: () -> (vec RewardStatus);
+  getRewards: () -> (vec Reward) query;
+  reorderGoals: (entries: vec ReorderEntry) -> ();
+  toggleCompletion: (goalId: nat, date: text) -> (bool);
+  updateGoal: (id: nat, title: text, description: opt text, color: opt text,
+   icon: opt text) -> (opt Goal);
+  updateReward: (id: nat, title: text, description: opt text, thresholdType:
+   ThresholdType, thresholdValue: nat, icon: opt text) -> (opt Reward);
+}

@@ -1,0 +1,94 @@
+// Version: 3.0.0
+type Completion__807620218 =
+  {
+    completedAt : Timestamp__417729112;
+    date : Text;
+    goalId : GoalId__612450352
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type GoalId__1036611184 = Nat;
+type GoalId__612450352 = GoalId__1036611184;
+type Goal__523053841 =
+  {
+    color : ?Text;
+    createdAt : Timestamp__417729112;
+    description : ?Text;
+    icon : ?Text;
+    id : GoalId__612450352;
+    isActive : Bool;
+    sortOrder : Nat;
+    title : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldCompletion__566437661 =
+  {completedAt : OldTimestamp__27916213; habitId : OldHabitId__464810319};
+type OldHabitId__464810319 = Nat;
+type OldHabit__322977483 =
+  {
+    category : Text;
+    createdAt : OldTimestamp__27916213;
+    description : ?Text;
+    id : OldHabitId__464810319;
+    isActive : Bool;
+    reminderTime : ?Text;
+    title : Text
+  };
+type OldTimestamp__27916213 = Int;
+type RewardId__499479543 = RewardId__593115123;
+type RewardId__593115123 = Nat;
+type Reward__157436967 =
+  {
+    createdAt : Timestamp__417729112;
+    description : ?Text;
+    icon : ?Text;
+    id : RewardId__499479543;
+    thresholdType : ThresholdType__996997224;
+    thresholdValue : Nat;
+    title : Text
+  };
+type ThresholdType__996997224 = {#monthlyRate; #streak; #totalCompletions};
+type Timestamp__301639476 = Int;
+type Timestamp__417729112 = Timestamp__301639476;
+actor ({
+  in completions : Map__605269027<Text, OldCompletion__566437661>;
+  in habits : List__415060402<OldHabit__322977483>;
+  in nextId : {var value : Nat}
+}, {
+  stable completions :
+    {
+      var root : Node__46230540<Text, Completion__807620218>;
+      var size : Nat__490723111
+    };
+  stable goals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Goal__523053841]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextGoalId : {var value : Nat};
+  stable nextRewardId : {var value : Nat};
+  stable rewards :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Reward__157436967]];
+      var elementIndex : Nat__490723111
+    }
+}) ;

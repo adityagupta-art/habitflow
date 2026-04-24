@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.52 0.19 154;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.76 0.18 68;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.93 0.02 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.76 0.18 68;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.01 0;
+    --input: 0.92 0.01 0;
+    --ring: 0.52 0.19 154;
+
+    --success: 0.6 0.19 142;
+    --success-foreground: 0.98 0 0;
+    --info: 0.58 0.18 259;
+    --info-foreground: 0.98 0 0;
+    --warning: 0.75 0.16 89;
+    --warning-foreground: 0.15 0 0;
+
+    --chart-1: 0.52 0.19 154;
+    --chart-2: 0.76 0.18 68;
+    --chart-3: 0.65 0.16 95;
+    --chart-4: 0.6 0.15 120;
+    --chart-5: 0.55 0.14 160;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.52 0.19 154;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.93 0.02 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.88 0.01 0;
+    --sidebar-ring: 0.52 0.19 154;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.93 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.93 0 0;
+    --popover: 0.2 0 0;
+    --popover-foreground: 0.93 0 0;
+
+    --primary: 0.68 0.2 154;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.25 0 0;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.2 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.82 0.21 68;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.93 0 0;
+
+    --border: 0.24 0 0;
+    --input: 0.24 0 0;
+    --ring: 0.68 0.2 154;
+
+    --success: 0.7 0.2 142;
+    --success-foreground: 0.12 0 0;
+    --info: 0.68 0.19 259;
+    --info-foreground: 0.12 0 0;
+    --warning: 0.85 0.18 89;
+    --warning-foreground: 0.12 0 0;
+
+    --chart-1: 0.68 0.2 154;
+    --chart-2: 0.82 0.21 68;
+    --chart-3: 0.75 0.18 95;
+    --chart-4: 0.7 0.17 120;
+    --chart-5: 0.65 0.16 160;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.93 0 0;
+    --sidebar-primary: 0.68 0.2 154;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.24 0 0;
+    --sidebar-ring: 0.68 0.2 154;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .habit-card {
+    @apply bg-card border border-border rounded-lg shadow-sm p-4 transition-smooth hover:shadow-md;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-full font-medium transition-smooth hover:opacity-90 active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-secondary/10 text-secondary border border-secondary/20 px-4 py-2 rounded-full font-medium transition-smooth hover:bg-secondary/20;
+  }
+  .progress-bar {
+    @apply h-2 bg-muted rounded-full overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-secondary to-primary rounded-full transition-smooth;
+  }
+
+  /* Spreadsheet grid cells */
+  .grid-cell {
+    @apply flex items-center justify-center w-12 h-12 border border-border rounded-md transition-smooth;
+  }
+  .cell-completed {
+    @apply bg-success text-success-foreground border-success shadow-sm;
+  }
+  .cell-progress {
+    @apply bg-info text-info-foreground border-info shadow-sm;
+  }
+  .cell-missed {
+    @apply bg-muted text-muted-foreground border-muted;
+  }
+  .cell-future {
+    @apply bg-background text-muted-foreground border-border opacity-50;
+  }
+  .cell-today {
+    @apply ring-2 ring-primary ring-inset;
+  }
+
+  /* Cell checkbox interaction */
+  .cell-checkbox {
+    @apply w-5 h-5 rounded cursor-pointer transition-all duration-300 active:scale-90;
+  }
+
+  /* Drag reorder feedback */
+  .dragging-goal {
+    @apply opacity-50 scale-95 transition-all;
+  }
+  .drag-over {
+    @apply border-l-4 border-primary bg-primary/5 transition-colors;
+  }
+
+  /* Reward unlock animation */
+  .reward-unlock {
+    animation: reward-cascade 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .reward-locked {
+    @apply opacity-60 grayscale transition-all;
+  }
+  .reward-unlocked {
+    @apply opacity-100 grayscale-0 transition-all;
+  }
+
+  /* Reward shimmer sweep */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .animate-shimmer {
+    animation: shimmer 0.85s ease-in-out forwards;
+  }
+
+  /* Sticky headers */
+  .sticky-header-row {
+    @apply sticky top-0 z-20 bg-card border-b border-border;
+  }
+  .sticky-header-col {
+    @apply sticky left-0 z-10 bg-card border-r border-border;
+  }
+
+  /* Monospace data cells */
+  .data-cell {
+    @apply font-mono text-sm text-muted-foreground;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
